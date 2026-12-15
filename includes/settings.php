@@ -172,7 +172,7 @@ function cs_toolkit_render_settings() {
 	);
 	$msg = isset( $_GET['cs_msg'] ) ? sanitize_key( $_GET['cs_msg'] ) : '';
 
-	$env = function_exists( 'cs_env_get' ) ? cs_env_get() : null;
+	$env = function_exists( 'cs_toolkit_env_get' ) ? cs_toolkit_env_get() : null;
 	?>
 	<div class="wrap cs-tk">
 		<h1>CS Toolkit <span class="cs-tk__ver">v<?php echo esc_html( CS_TOOLKIT_VERSION ); ?></span></h1>

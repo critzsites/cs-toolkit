@@ -23,25 +23,26 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Wait until init so WPCodeBox snippets have run, then check for the old snippet.
  */
-add_action( 'init', 'cs_env_boot' );
+add_action( 'init', 'cs_toolkit_env_boot' );
 
-function cs_env_boot() {
-	if ( function_exists( 'critz_env_get' ) ) {
-		add_action( 'admin_notices', 'cs_env_conflict_notice' );
+function cs_toolkit_env_boot() {
+	// Old snippet versions used critz_env_get(), newer ones cs_env_get().
+	if ( function_exists( 'critz_env_get' ) || function_exists( 'cs_env_get' ) ) {
+		add_action( 'admin_notices', 'cs_toolkit_env_conflict_notice' );
 		return;
 	}
 
-	add_action( 'admin_bar_menu', 'cs_env_admin_bar_node', 100 );
-	add_action( 'admin_head', 'cs_env_styles' );
-	add_action( 'wp_head', 'cs_env_styles' );
-	add_action( 'admin_footer', 'cs_env_tab_prefix' );
-	add_action( 'wp_footer', 'cs_env_tab_prefix' );
+	add_action( 'admin_bar_menu', 'cs_toolkit_env_admin_bar_node', 100 );
+	add_action( 'admin_head', 'cs_toolkit_env_styles' );
+	add_action( 'wp_head', 'cs_toolkit_env_styles' );
+	add_action( 'admin_footer', 'cs_toolkit_env_tab_prefix' );
+	add_action( 'wp_footer', 'cs_toolkit_env_tab_prefix' );
 }
 
 /**
  * Tell (visible) admins to disable the old snippet. Clears itself once they do.
  */
-function cs_env_conflict_notice() {
+function cs_toolkit_env_conflict_notice() {
 	if ( ! current_user_can( 'manage_options' ) || ! cs_toolkit_user_can_see() ) {
 		return;
 	}
@@ -58,7 +59,7 @@ function cs_env_conflict_notice() {
  *
  * @return string|null
  */
-function cs_env_from_host_pattern( $host ) {
+function cs_toolkit_env_from_host_pattern( $host ) {
 	if ( '' === $host ) {
 		return null;
 	}
@@ -90,7 +91,7 @@ function cs_env_from_host_pattern( $host ) {
  *
  * @return array{label:string,tab:string,bg:string,fg:string,key:string,host:string,source:string}
  */
-function cs_env_get() {
+function cs_toolkit_env_get() {
 	static $env = null;
 	if ( null !== $env ) {
 		return $env;
@@ -125,7 +126,7 @@ function cs_env_get() {
 
 	// 4) Hostname patterns.
 	if ( ! $key ) {
-		$key = cs_env_from_host_pattern( $host );
+		$key = cs_toolkit_env_from_host_pattern( $host );
 		if ( $key ) {
 			$source = 'hostname pattern';
 		}
@@ -158,7 +159,7 @@ function cs_env_get() {
 /**
  * Only show indicators to logged-in editors who can see the admin bar.
  */
-function cs_env_visible() {
+function cs_toolkit_env_visible() {
 	return is_admin_bar_showing() && current_user_can( 'edit_posts' );
 }
 
@@ -168,19 +169,19 @@ function cs_env_visible() {
  *
  * @param WP_Admin_Bar $wp_admin_bar Admin bar instance.
  */
-function cs_env_admin_bar_node( $wp_admin_bar ) {
+function cs_toolkit_env_admin_bar_node( $wp_admin_bar ) {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		return;
 	}
 
-	$env  = cs_env_get();
+	$env  = cs_toolkit_env_get();
 	$node = array(
-		'id'     => 'cs-env',
+		'id'     => 'cs-tk-env',
 		'parent' => 'top-secondary',
 		// Prefix wrapped in a span so it can be hidden on narrow screens.
-		'title'  => '<span class="cs-env__prefix">Environment: </span>' . esc_html( $env['label'] ),
+		'title'  => '<span class="cs-tk-env__prefix">Environment: </span>' . esc_html( $env['label'] ),
 		'meta'   => array(
-			'class' => 'cs-env cs-env--' . sanitize_html_class( $env['key'] ),
+			'class' => 'cs-tk-env cs-tk-env--' . sanitize_html_class( $env['key'] ),
 			'title' => $env['host'], // hover tooltip shows the hostname
 		),
 	);
@@ -195,25 +196,25 @@ function cs_env_admin_bar_node( $wp_admin_bar ) {
 /**
  * Styles: badge colors, non-production stripe, mobile visibility.
  */
-function cs_env_styles() {
-	if ( ! cs_env_visible() ) {
+function cs_toolkit_env_styles() {
+	if ( ! cs_toolkit_env_visible() ) {
 		return;
 	}
 
-	$env  = cs_env_get();
+	$env  = cs_toolkit_env_get();
 	$bg   = sanitize_hex_color( $env['bg'] );
 	$fg   = sanitize_hex_color( $env['fg'] );
 	$prod = ( 'production' === $env['key'] );
 	?>
-	<style id="cs-env-indicator">
+	<style id="cs-tk-env-indicator">
 		/* Badge */
-		#wpadminbar #wp-admin-bar-cs-env > .ab-item,
-		#wpadminbar #wp-admin-bar-cs-env:hover > .ab-item {
+		#wpadminbar #wp-admin-bar-cs-tk-env > .ab-item,
+		#wpadminbar #wp-admin-bar-cs-tk-env:hover > .ab-item {
 			background: <?php echo $bg; ?> !important;
 			color: <?php echo $fg; ?> !important;
 			font-weight: 600;
 		}
-		#wpadminbar #wp-admin-bar-cs-env > div.ab-item { cursor: default; }
+		#wpadminbar #wp-admin-bar-cs-tk-env > div.ab-item { cursor: default; }
 		<?php if ( ! $prod ) : ?>
 		/* 2) Full-width stripe under the admin bar (overlays content, no layout shift) */
 		#wpadminbar { box-shadow: 0 4px 0 <?php echo $bg; ?>; }
@@ -222,7 +223,7 @@ function cs_env_styles() {
 		/* 3) Mobile: no room for a text badge. Hide it and rely on the stripe;
 		   no stripe = production. */
 		@media screen and (max-width: 782px) {
-			#wpadminbar li#wp-admin-bar-cs-env { display: none !important; }
+			#wpadminbar li#wp-admin-bar-cs-tk-env { display: none !important; }
 			<?php if ( ! $prod ) : ?>
 			#wpadminbar { box-shadow: 0 6px 0 <?php echo $bg; ?>; }
 			<?php endif; ?>
@@ -235,12 +236,12 @@ function cs_env_styles() {
  * 4) Browser-tab prefix on non-production, e.g. "[STG] Home – Sedera".
  * Done in JS so it works regardless of Yoast/Divi title handling.
  */
-function cs_env_tab_prefix() {
-	if ( ! cs_env_visible() ) {
+function cs_toolkit_env_tab_prefix() {
+	if ( ! cs_toolkit_env_visible() ) {
 		return;
 	}
 
-	$prefix = cs_env_get()['tab'];
+	$prefix = cs_toolkit_env_get()['tab'];
 	if ( '' === $prefix ) {
 		return;
 	}

@@ -3,7 +3,7 @@ Contributors: critzsites
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPL-2.0-or-later
 
 Shared admin tooling for client sites: environment indicator and Ghost Mode.
@@ -16,6 +16,9 @@ Shared admin tooling for client sites: environment indicator and Ghost Mode.
 Settings live under Settings → CS Toolkit.
 
 == Changelog ==
+
+= 2.0.1 =
+* Fix: fatal error on sites where the WPCodeBox snippet already uses cs_env_* function names. Module functions renamed to cs_toolkit_env_*, and the snippet check now detects both old and new snippet names.
 
 = 2.0.0 =
 * Regular plugin with GitHub release updates (replaces the 1.0.0 mu-plugin build).

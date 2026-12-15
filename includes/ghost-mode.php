@@ -2,8 +2,8 @@
 /**
  * Ghost Mode — show CS Toolkit only to the administrators you choose.
  *
- * Hides the toolkit's settings page, its row in Plugins and Updates, its update
- * count, and its notices from everyone else. It changes what other admins SEE,
+ * Hides the toolkit's settings page, Tools → Menu Manager, its row in Plugins
+ * and Updates, its update count, and its notices from everyone else. It changes what other admins SEE,
  * not what they can DO: anyone with file, WP-CLI or database access can still
  * find and disable it. It is not a security feature.
  *

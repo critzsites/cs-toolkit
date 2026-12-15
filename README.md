@@ -3,6 +3,7 @@
 Shared admin tooling for client sites, delivered as a regular plugin that updates itself from this repo's GitHub releases. It works on any host.
 
 - **Environment indicator:** admin-bar chip with a pulsing status dot and `[STG]`/`[DEV]` tab prefix.
+- **Menu Manager:** group, rename and hide admin sidebar items, with optional hardening. Ported from the FWS Admin Menu Manager snippet (v3.5.2).
 - **Ghost Mode:** show the toolkit only to the administrators you choose.
 
 Settings: **Settings → CS Toolkit**.
@@ -37,7 +38,7 @@ First match wins:
 
 ## Ghost Mode
 
-Hides the settings page, the Plugins and Updates rows, the update count and the toolkit's notices from admins not on the list. The environment badge stays visible to everyone.
+Hides the settings page, Tools → Menu Manager, the Plugins and Updates rows, the update count and the toolkit's notices from admins not on the list. The environment badge stays visible to everyone.
 
 - The admin who saves is always kept on the list.
 - If nobody on the list is still an admin, Ghost Mode switches itself off.
@@ -49,8 +50,13 @@ It is **not** a security feature. It changes what admins see, not what they can 
 
 ```php
 define( 'CS_TOOLKIT_ENV_INDICATOR', false ); // turn off the environment module
+define( 'CS_TOOLKIT_MENU_MANAGER', false );  // turn off Menu Manager
 define( 'CS_TOOLKIT_GHOST_MODE', false );    // force Ghost Mode off
 ```
+
+## Switching a site from the Menu Manager snippet
+
+The module reads the same option (`fws_menu_manager_config`) and user meta, so groups, hides, renames, role rules and each user's collapsed groups carry over. After updating CS Toolkit to 2.2.0+, the snippet stands down by itself, because its `class_exists( 'FWS_Menu_Manager' )` guard sees the module's class. Check that Tools → Menu Manager looks right, then disable and delete the snippet.
 
 ## Adding a module
 

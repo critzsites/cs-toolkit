@@ -248,7 +248,7 @@ function cs_toolkit_render_settings() {
 
 		<div class="cs-tk__warning">
 			<strong>Ghost Mode is not a security feature.</strong>
-			It hides the CS Toolkit settings page, its row and updates in the Plugins and Updates screens, and its notices.
+			It hides the CS Toolkit settings page, Tools → Menu Manager, the toolkit's row and updates in the Plugins and Updates screens, and its notices.
 			It changes what other administrators see, not what they can do: anyone with file, WP-CLI or database access can still find and disable it.
 			The environment badge stays visible to every editor.
 		</div>

@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       CS Toolkit
  * Plugin URI:        https://github.com/critzsites/cs-toolkit
- * Description:       Shared admin tooling for client sites: environment indicator and Ghost Mode. Updates from GitHub releases.
- * Version:           2.1.0
+ * Description:       Shared admin tooling for client sites: environment indicator, Menu Manager and Ghost Mode. Updates from GitHub releases.
+ * Version:           2.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Critz Sites LLC
@@ -13,12 +13,13 @@
  * define its constant as false in wp-config.php, e.g.:
  *
  *     define( 'CS_TOOLKIT_ENV_INDICATOR', false );
+ *     define( 'CS_TOOLKIT_MENU_MANAGER', false );
  */
 
 defined( 'ABSPATH' ) || exit;
 
 // Keep in sync with the Version header above (the release workflow checks this).
-define( 'CS_TOOLKIT_VERSION', '2.1.0' );
+define( 'CS_TOOLKIT_VERSION', '2.2.0' );
 define( 'CS_TOOLKIT_FILE', __FILE__ );
 define( 'CS_TOOLKIT_DIR', __DIR__ );
 define( 'CS_TOOLKIT_BASENAME', plugin_basename( __FILE__ ) );
@@ -55,6 +56,7 @@ unset( $cs_toolkit_updater );
 function cs_toolkit_load_modules() {
 	$modules = array(
 		'env-indicator' => 'environment-indicator.php',
+		'menu-manager'  => 'menu-manager.php',
 		// Add new shared modules here.
 	);
 

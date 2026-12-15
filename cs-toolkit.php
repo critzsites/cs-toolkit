@@ -3,7 +3,7 @@
  * Plugin Name:       CS Toolkit
  * Plugin URI:        https://github.com/critzsites/cs-toolkit
  * Description:       Shared admin tooling for client sites: environment indicator and Ghost Mode. Updates from GitHub releases.
- * Version:           2.0.1
+ * Version:           2.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Critz Sites LLC
@@ -18,7 +18,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Keep in sync with the Version header above (the release workflow checks this).
-define( 'CS_TOOLKIT_VERSION', '2.0.1' );
+define( 'CS_TOOLKIT_VERSION', '2.1.0' );
 define( 'CS_TOOLKIT_FILE', __FILE__ );
 define( 'CS_TOOLKIT_DIR', __DIR__ );
 define( 'CS_TOOLKIT_BASENAME', plugin_basename( __FILE__ ) );

@@ -187,7 +187,7 @@ function cs_toolkit_render_settings() {
 			<?php if ( $env ) : ?>
 				<p>
 					This request: <code><?php echo esc_html( $env['host'] ? $env['host'] : '(no host)' ); ?></code>
-					&rarr; <span class="cs-tk__pill" style="background:<?php echo esc_attr( sanitize_hex_color( $env['bg'] ) ); ?>;color:<?php echo esc_attr( sanitize_hex_color( $env['fg'] ) ); ?>"><?php echo esc_html( $env['label'] ); ?></span>
+					&rarr; <span class="cs-tk__pill" style="background:<?php echo esc_attr( cs_toolkit_env_color( $env['bg'] ) ); ?>;color:<?php echo esc_attr( cs_toolkit_env_color( $env['fg'] ) ); ?>"><?php echo esc_html( $env['label'] ); ?></span>
 					<span class="description">(detected by: <?php echo esc_html( $env['source'] ); ?>)</span>
 				</p>
 			<?php else : ?>

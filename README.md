@@ -2,7 +2,7 @@
 
 Shared admin tooling for client sites, delivered as a regular plugin that updates itself from this repo's GitHub releases. It works on any host.
 
-- **Environment indicator:** admin-bar badge, colored stripe and `[STG]`/`[DEV]` tab prefix.
+- **Environment indicator:** admin-bar chip with a pulsing status dot and `[STG]`/`[DEV]` tab prefix.
 - **Ghost Mode:** show the toolkit only to the administrators you choose.
 
 Settings: **Settings → CS Toolkit**.

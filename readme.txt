@@ -1,0 +1,23 @@
+=== CS Toolkit ===
+Contributors: critzsites
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+Stable tag: 2.0.0
+License: GPL-2.0-or-later
+
+Shared admin tooling for client sites: environment indicator and Ghost Mode.
+
+== Description ==
+
+* Environment indicator: color-coded admin-bar badge, stripe and browser-tab prefix on staging/dev.
+* Ghost Mode: show CS Toolkit only to the administrators you choose.
+
+Settings live under Settings → CS Toolkit.
+
+== Changelog ==
+
+= 2.0.0 =
+* Regular plugin with GitHub release updates (replaces the 1.0.0 mu-plugin build).
+* Environment detection per site: production hostnames setting, WP_ENVIRONMENT_TYPE, hostname patterns. No client domains in code.
+* New: Ghost Mode.
